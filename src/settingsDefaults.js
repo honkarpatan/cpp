@@ -1,6 +1,8 @@
 /**
  * settingsDefaults.js — single source of defaults for C/C++ plugin
  */
+export const DEBUGGER_FEATURE_ENABLED = false;
+
 export const defaultSettings = {
   // Global
   pluginEnabled: true,
@@ -76,6 +78,8 @@ export const defaultSettings = {
   cppStandard: 'gnu++20',
   buildPreset: 'custom', // custom | debug | release | sanitizer | strict
   debugBackend: 'auto', // auto | lldb-dap | lldb | gdb
+  debugPanelPosition: 'side', // side | bottom
+  showFloatingDebugTool: true, // floating C/C++ debugger toolbar (hidden on non-C/C++ files)
   compilerFlags: '-Wall -Wextra -O2',
 
   // AI Mode

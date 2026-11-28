@@ -3,6 +3,7 @@ import { runLinter, clearLinterState } from './linter.js';
 import { cleanupRunner } from './runner.js';
 import { registerAcodeCompleter, removeCompleter } from './completer.js';
 import { getSettings } from './settings.js';
+import { DEBUGGER_FEATURE_ENABLED } from './settingsDefaults.js';
 import { ensureCDeps } from './dependencyChecker.js';
 import { initFormatter, destroyFormatter } from './formatter.js';
 import { handleEditorUpdate, clearAllLogs, hidePopup } from './inlineDisplay.js';
@@ -22,6 +23,7 @@ import { registerClangdServer, unregisterClangdServer } from './lspServer.js';
 import { initProblemsUI, destroyProblemsUI, onActiveFileChanged } from './problemsPage.js';
 import { initAiAssistant, destroyAiAssistant, toggleAiPanel } from './aiAssistant.js';
 import { initDebuggerPanel, destroyDebuggerPanel, toggleDebugger } from './debuggerPanel.js';
+import { registerBreakpointGutter, unregisterBreakpointGutter } from './breakpointGutter.js';
 import { refreshLocalLibsCache, getCompilerInfo, BUILD_PRESETS } from './buildPresets.js';
 
 let currentFile = null;
@@ -255,14 +257,17 @@ export function initPlugin(baseUrl) {
   try { refreshInputChips(); } catch (_) {}
   try { registerToolsPanel(); } catch (e) { console.warn('[Tools]', e); }
   try { initAiAssistant(); } catch (e) { console.warn('[AI]', e); }
-  try { initDebuggerPanel(); } catch (e) { console.warn('[Debug]', e); }
+  if (DEBUGGER_FEATURE_ENABLED) {
+    try { initDebuggerPanel(); } catch (e) { console.warn('[Debug]', e); }
+    try { registerBreakpointGutter(); } catch (e) { console.warn('[Debug BP]', e); }
+  }
 
   refreshLocalLibsCache();
   getCompilerInfo();
 
   window.__cppHostActions = {
     toggleAi: () => toggleAiPanel(),
-    toggleDebug: () => toggleDebugger(),
+    ...(DEBUGGER_FEATURE_ENABLED ? { toggleDebug: () => toggleDebugger() } : {}),
     openLibraries: () => import('./libraries/index.js').then((m) => m.openLibraries()).catch(console.error),
     selectBuildPreset: async () => {
       const select = acode.require('select');
@@ -295,7 +300,10 @@ export function destroyPlugin() {
     try { destroyProblemsUI(); } catch (_) {}
     try { unregisterToolsPanel(); } catch (_) {}
     try { destroyAiAssistant(); } catch (_) {}
-    try { destroyDebuggerPanel(); } catch (_) {}
+    if (DEBUGGER_FEATURE_ENABLED) {
+      try { destroyDebuggerPanel(); } catch (_) {}
+      try { unregisterBreakpointGutter(); } catch (_) {}
+    }
     try { import('./libraries/index.js').then((m) => m.destroyLibraries()).catch(() => {}); } catch (_) {}
     try { disposeFindReferences(); } catch (_) {}
     try { destroyInputChips(); } catch (_) {}

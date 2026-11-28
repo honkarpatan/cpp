@@ -1,7 +1,7 @@
 /**
  * settingsPages.js — Category hub + sub-pages (Python-tools style)
  */
-import { defaultSettings } from './settingsDefaults.js';
+import { defaultSettings, DEBUGGER_FEATURE_ENABLED } from './settingsDefaults.js';
 
 const Page = acode.require('page');
 const actionStack = acode.require('actionStack');
@@ -659,18 +659,38 @@ function compilerList() {
       ],
       info: 'Applied cleanly to both Linter & Runner',
     },
-    {
-      key: 'debugBackend',
-      text: 'Debugger backend',
-      value: val('debugBackend'),
-      select: [
-        ['auto', 'Auto (LLDB-DAP → LLDB → GDB)'],
-        ['lldb-dap', 'LLDB-DAP (Termux / CodeLLDB)'],
-        ['lldb', 'LLDB CLI'],
-        ['gdb', 'GDB (MI2)'],
-      ],
-      info: 'LLDB-DAP works reliably with breakpoints on Termux / Android',
-    },
+    ...(DEBUGGER_FEATURE_ENABLED
+      ? [
+          {
+            key: 'debugPanelPosition',
+            text: 'Debugger panel position',
+            value: val('debugPanelPosition'),
+            select: [
+              ['side', 'Side Panel (Default)'],
+              ['bottom', 'Bottom Panel'],
+            ],
+            info: 'Choose where the debugger panel opens (Side Panel or Bottom Drawer)',
+          },
+          {
+            key: 'showFloatingDebugTool',
+            text: 'Floating debugger toolbar',
+            checkbox: true,
+            info: 'Shows floating step toolbar on C/C++ files only (hidden on other files)',
+          },
+          {
+            key: 'debugBackend',
+            text: 'Debugger backend',
+            value: val('debugBackend'),
+            select: [
+              ['auto', 'Auto (LLDB-DAP → LLDB → GDB)'],
+              ['lldb-dap', 'LLDB-DAP (Termux / CodeLLDB)'],
+              ['lldb', 'LLDB CLI'],
+              ['gdb', 'GDB (MI2)'],
+            ],
+            info: 'LLDB-DAP works reliably with breakpoints on Termux / Android',
+          },
+        ]
+      : []),
     {
       key: 'compilerFlags',
       text: 'Extra compiler flags',
@@ -680,23 +700,29 @@ function compilerList() {
     },
     {
       key: '__compiler_probe',
-      text: 'Check compiler & debugger status',
+      text: DEBUGGER_FEATURE_ENABLED ? 'Check compiler & debugger status' : 'Check compiler status',
       actionOnly: true,
-      info: 'Inspect GCC/G++, Clang, C++20 std::format, LLDB-DAP, LLDB & GDB',
+      info: DEBUGGER_FEATURE_ENABLED
+        ? 'Inspect GCC/G++, Clang, C++20 std::format, LLDB-DAP, LLDB & GDB'
+        : 'Inspect GCC/G++, Clang & C++20 std::format support',
       onAction: async () => {
         try {
           const { getCompilerInfo } = await import('./buildPresets.js');
           const info = await getCompilerInfo(true);
           if (!info) return toast('Could not probe compiler', 2000);
-          const msg = [
+          const parts = [
             `GCC: ${info.gccVersion || 'missing'}`,
             `G++: ${info.gppVersion || 'missing'}`,
             `std::format: ${info.supportsStdFormat ? 'Supported' : 'Requires GCC 13+ (use {fmt} on GCC ' + info.gppMajor + ')'}`,
-            `LLDB-DAP: ${info.lldbDapAvailable ? info.lldbDapBin : 'missing'}`,
-            `LLDB: ${info.lldbAvailable ? 'ready' : 'missing'}`,
-            `GDB: ${info.gdbAvailable ? 'ready' : 'missing'}`,
-          ].join(' · ');
-          toast(msg, 5000);
+          ];
+          if (DEBUGGER_FEATURE_ENABLED) {
+            parts.push(
+              `LLDB-DAP: ${info.lldbDapAvailable ? info.lldbDapBin : 'missing'}`,
+              `LLDB: ${info.lldbAvailable ? 'ready' : 'missing'}`,
+              `GDB: ${info.gdbAvailable ? 'ready' : 'missing'}`
+            );
+          }
+          toast(parts.join(' · '), 5000);
         } catch (e) {
           toast('Probe failed', 2000);
         }

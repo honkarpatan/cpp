@@ -2,6 +2,7 @@
  * toolsPanel.js — C/C++ Tools side button
  */
 import { getSettings } from './settings.js';
+import { DEBUGGER_FEATURE_ENABLED } from './settingsDefaults.js';
 import { executeGoToDefinition } from './goToDefinition.js';
 import { executeFindReferences } from './findReferences.js';
 import { runLinter } from './linter.js';
@@ -21,8 +22,12 @@ function isCppFile(file) {
 const TOOL_ACTIONS = [
   ['aiPanel', 'AI Assistant Panel'],
   ['aiRefactor', 'AI Refactor Selection / File'],
-  ['debugger', 'Debugger (LLDB / GDB)…'],
-  ['toggleBp', 'Toggle Breakpoint at Cursor'],
+  ...(DEBUGGER_FEATURE_ENABLED
+    ? [
+        ['debugger', 'Debugger (LLDB / GDB)…'],
+        ['toggleBp', 'Toggle Breakpoint at Cursor'],
+      ]
+    : []),
   ['buildPreset', 'Switch Build Preset…'],
   ['gotoDef', 'Go to Definition'],
   ['findRefs', 'Find References'],

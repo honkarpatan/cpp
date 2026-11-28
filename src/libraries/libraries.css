@@ -1,63 +1,62 @@
 /* ═══════════════════════════════════════════════════════════
-   C/C++ Libraries page — colours come only from Acode theme
-   variables, so it follows every app / editor theme.
+   C/C++ Libraries & vcpkg page — matched to Debugger Panel UI
+   Sharp IDE geometry (3px–5px radius), compact buttons, Acode theme vars.
    ═══════════════════════════════════════════════════════════ */
 .cpp-lib-body {
   height: 100%;
   overflow: auto;
-  background: var(--secondary-color, #1e1e1e);
-  color: var(--primary-text-color, #e8e8e8);
+  background: var(--primary-color, #14171c);
+  color: var(--primary-text-color, #e6edf3);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: contain;
 }
 .cpp-lib {
-  --lib-accent: var(--active-color, #3794ff);
-  --lib-ok: var(--success-color, #4caf7a);
-  --lib-warn: var(--warning-color, #d9a520);
-  --lib-danger: var(--danger-color, #f2655b);
-  --lib-line: var(--border-color, rgba(128, 128, 128, 0.28));
-  --lib-card: color-mix(in srgb, var(--primary-text-color, #fff) 5%, var(--secondary-color, #1e1e1e));
-  --lib-card-hi: color-mix(in srgb, var(--primary-text-color, #fff) 9%, var(--secondary-color, #1e1e1e));
-  --lib-muted: var(--secondary-text-color, rgba(232, 232, 232, 0.62));
-  max-width: 760px;
+  --lib-accent: var(--active-color, #75beff);
+  --lib-ok: var(--success-color, #89d185);
+  --lib-warn: var(--warning-color, #e5c07b);
+  --lib-danger: var(--danger-color, #f48771);
+  --lib-surface: var(--secondary-color, #1b1f26);
+  --lib-line: var(--border-color, rgba(255, 255, 255, 0.12));
+  --lib-card: rgba(255, 255, 255, 0.03);
+  --lib-card-hi: rgba(255, 255, 255, 0.055);
+  --lib-muted: var(--secondary-text-color, #9aa4b2);
+  max-width: 820px;
   margin: 0 auto;
-  padding: 0 12px 28px;
-  font-size: 14px;
+  padding: 0 10px 24px;
+  font-size: 12.5px;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 .cpp-lib *, .cpp-lib *::before, .cpp-lib *::after { box-sizing: border-box; }
 .cpp-lib [hidden] { display: none !important; }
 .cpp-lib button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
-.cpp-lib-ico { display: inline-flex; flex: none; }
+.cpp-lib-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; }
 
-/* top: search + chips */
+/* top bar: mirrors .cpp-dbg-toolbar & .cpp-dbg-tabs */
 .cpp-lib-top {
   position: sticky;
   top: 0;
   z-index: 3;
-  margin: 0 -12px;
-  padding: 10px 12px 8px;
-  background: color-mix(in srgb, var(--secondary-color, #1e1e1e) 92%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  margin: 0 -10px;
+  padding: 8px 10px;
+  background: var(--lib-surface);
   border-bottom: 1px solid var(--lib-line);
 }
 .cpp-lib-search {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 6px 0 12px;
-  border-radius: 12px;
-  background: var(--lib-card);
-  border: 1px solid var(--lib-line);
+  gap: 6px;
+  height: 36px;
+  padding: 0 4px 0 9px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
   color: var(--lib-muted);
-  transition: border-color .15s, box-shadow .15s;
+  transition: border-color .12s;
 }
 .cpp-lib-search:focus-within {
   border-color: var(--lib-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lib-accent) 22%, transparent);
-  color: var(--primary-text-color, inherit);
+  color: var(--primary-text-color, #e6edf3);
 }
 .cpp-lib-input {
   flex: 1;
@@ -66,17 +65,17 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--primary-text-color, inherit);
+  color: var(--primary-text-color, #e6edf3);
   font: inherit;
-  font-size: 15px;
+  font-size: 12.5px;
 }
 .cpp-lib-input::-webkit-search-cancel-button { display: none; }
 .cpp-lib-input::placeholder { color: var(--lib-muted); opacity: .85; }
 .cpp-lib-chips {
   display: flex;
-  gap: 8px;
-  margin: 10px -12px 0;
-  padding: 0 12px 2px;
+  gap: 4px;
+  margin: 7px -10px 0;
+  padding: 0 10px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -86,94 +85,135 @@
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 13px;
-  border-radius: 16px;
-  border: 1px solid var(--lib-line);
+  gap: 5px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
   background: transparent;
-  cursor: pointer;
-  transition: background .15s, border-color .15s, transform .1s;
-}
-.cpp-lib-chip:active { transform: scale(.96); }
-.cpp-lib-chip.is-active {
-  background: color-mix(in srgb, var(--lib-accent) 22%, transparent);
-  border-color: var(--lib-accent);
-  color: var(--primary-text-color, inherit);
+  color: var(--lib-muted);
+  font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.cpp-lib-chip:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--primary-text-color, #e6edf3);
+}
+.cpp-lib-chip.is-active {
+  background: rgba(117, 190, 255, 0.14);
+  border-color: rgba(117, 190, 255, 0.35);
+  color: #75beff;
 }
 .cpp-lib-chip-n {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
-  font-size: 11px;
-  line-height: 18px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  line-height: 16px;
   text-align: center;
-  background: var(--lib-ok);
-  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(137, 209, 133, 0.22);
+  color: #89d185;
 }
 
-/* generic buttons */
+/* debugger-matched buttons (.cpp-dbg-icon-btn & .cpp-dbg-btn) */
 .cpp-lib-iconbtn {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--lib-muted);
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--primary-text-color, #e6edf3);
   cursor: pointer;
-  transition: background .15s, transform .1s;
+  transition: background .12s, border-color .12s;
 }
-.cpp-lib-iconbtn:hover, .cpp-lib-iconbtn:focus-visible { background: color-mix(in srgb, var(--primary-text-color, #fff) 12%, transparent); outline: 0; }
-.cpp-lib-iconbtn:active { transform: scale(.92); }
+.cpp-lib-iconbtn:hover:not(:disabled),
+.cpp-lib-iconbtn:focus-visible {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.14);
+  outline: 0;
+}
+.cpp-lib-iconbtn:disabled { opacity: 0.35; cursor: default; }
+
 .cpp-lib-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 92px;
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  gap: 5px;
+  min-width: 78px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.16));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--primary-text-color, #e6edf3);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: filter .15s, transform .1s, background .15s;
+  transition: background .12s, border-color .12s;
 }
-.cpp-lib-btn:active:not(:disabled) { transform: scale(.95); }
-.cpp-lib-btn:focus-visible { outline: 2px solid var(--lib-accent); outline-offset: 2px; }
-.cpp-lib-btn.is-primary { background: var(--lib-accent); color: var(--primary-text-color-on-accent, #fff); }
-.cpp-lib-btn.is-primary:hover { filter: brightness(1.08); }
+.cpp-lib-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.cpp-lib-btn:focus-visible { outline: 1.5px solid var(--lib-accent); outline-offset: 1px; }
+.cpp-lib-btn.is-primary {
+  background: rgba(117, 190, 255, 0.16);
+  border-color: rgba(117, 190, 255, 0.42);
+  color: #75beff;
+}
+.cpp-lib-btn.is-primary:hover:not(:disabled) {
+  background: rgba(117, 190, 255, 0.25);
+  border-color: rgba(117, 190, 255, 0.6);
+}
 .cpp-lib-btn.is-tonal {
-  background: color-mix(in srgb, var(--lib-accent) 16%, transparent);
-  border-color: color-mix(in srgb, var(--lib-accent) 35%, transparent);
-  color: var(--primary-text-color, inherit);
+  background: rgba(137, 209, 133, 0.14);
+  border-color: rgba(137, 209, 133, 0.36);
+  color: #89d185;
 }
-.cpp-lib-btn.is-busy { background: var(--lib-card-hi); color: var(--lib-muted); cursor: default; }
+.cpp-lib-btn.is-tonal:hover:not(:disabled) {
+  background: rgba(137, 209, 133, 0.22);
+  border-color: rgba(137, 209, 133, 0.52);
+}
+.cpp-lib-btn.is-busy {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--lib-muted);
+  cursor: default;
+}
 .cpp-lib-btn.is-danger {
-  margin-top: 10px;
-  background: transparent;
-  border-color: color-mix(in srgb, var(--lib-danger) 55%, transparent);
-  color: var(--lib-danger);
+  margin-top: 8px;
+  background: rgba(244, 135, 113, 0.08);
+  border-color: rgba(244, 135, 113, 0.38);
+  color: #f48771;
+}
+.cpp-lib-btn.is-danger:hover:not(:disabled) {
+  background: rgba(244, 135, 113, 0.16);
+  border-color: rgba(244, 135, 113, 0.56);
 }
 .cpp-lib-link {
-  padding: 4px 2px;
+  padding: 2px 4px;
   border: 0;
+  border-radius: 4px;
   background: transparent;
-  color: var(--lib-accent);
+  color: #75beff;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 11.5px;
   cursor: pointer;
 }
+.cpp-lib-link:hover { background: rgba(117, 190, 255, 0.12); }
 .cpp-lib-spinner {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
   border-top-color: currentColor;
@@ -186,76 +226,85 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin: 12px 0 4px;
+  margin: 10px 0 4px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: var(--lib-surface);
+  border: 1px solid var(--lib-line);
   color: var(--lib-muted);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .cpp-lib-summary-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .cpp-lib-folder-path {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--lib-muted);
   word-break: break-all;
 }
-.cpp-lib-summary-actions { display: flex; align-items: center; gap: 6px; flex: none; }
-.cpp-lib-upd-btn { height: 32px; min-width: auto; padding: 0 11px; font-size: 12px; }
-.cpp-lib-summary b { color: var(--primary-text-color, inherit); }
+.cpp-lib-summary-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.cpp-lib-upd-btn { height: 28px; min-width: auto; padding: 0 10px; font-size: 11.5px; }
+.cpp-lib-summary b { color: var(--primary-text-color, #e6edf3); }
 .cpp-lib-note {
   display: flex;
-  gap: 10px;
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 5px;
   background: var(--lib-card);
   border: 1px solid var(--lib-line);
+  font-size: 12px;
 }
-.cpp-lib-note.is-warn { border-color: color-mix(in srgb, var(--lib-warn) 55%, transparent); background: color-mix(in srgb, var(--lib-warn) 10%, var(--lib-card)); }
+.cpp-lib-note.is-warn {
+  border-color: rgba(229, 192, 123, 0.35);
+  background: rgba(229, 192, 123, 0.08);
+}
 .cpp-lib-note.is-warn .cpp-lib-ico { color: var(--lib-warn); }
 
 /* "needed by this file" */
 .cpp-lib-need-card {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--lib-warn) 11%, var(--lib-card));
-  border: 1px solid color-mix(in srgb, var(--lib-warn) 50%, transparent);
-  animation: cpp-lib-rise .28s ease-out;
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 5px;
+  background: rgba(229, 192, 123, 0.08);
+  border: 1px solid rgba(229, 192, 123, 0.35);
+  animation: cpp-lib-rise .18s ease-out;
 }
-.cpp-lib-need-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 8px; }
+.cpp-lib-need-head { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; margin-bottom: 6px; color: #e5c07b; }
 .cpp-lib-need-head .cpp-lib-ico { color: var(--lib-warn); }
-.cpp-lib-need-list { display: flex; flex-direction: column; gap: 6px; }
+.cpp-lib-need-list { display: flex; flex-direction: column; gap: 4px; }
 .cpp-lib-need-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 32px;
+  padding: 0 10px;
   border: 1px solid var(--lib-line);
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--lib-card);
   cursor: pointer;
 }
-.cpp-lib-need-item:disabled { opacity: .7; cursor: default; }
-.cpp-lib-need-act { color: var(--lib-accent); font-weight: 600; font-size: 13px; }
-.cpp-lib-need-all { width: 100%; margin-top: 8px; }
+.cpp-lib-need-item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+.cpp-lib-need-item:disabled { opacity: .65; cursor: default; }
+.cpp-lib-need-act { color: #75beff; font-weight: 600; font-size: 11.5px; }
+.cpp-lib-need-all { width: 100%; margin-top: 6px; }
 
 /* cards */
-.cpp-lib-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.cpp-lib-list { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
 .cpp-lib-card {
   --h: 215;
-  border-radius: 14px;
+  border-radius: 5px;
   background: var(--lib-card);
-  border: 1px solid var(--lib-line);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   overflow: hidden;
-  transition: background .15s, border-color .2s, box-shadow .2s;
-  animation: cpp-lib-rise .26s ease-out both;
+  transition: background .12s, border-color .15s;
+  animation: cpp-lib-rise .18s ease-out both;
 }
-.cpp-lib-card.is-open { background: var(--lib-card-hi); }
-.cpp-lib-card.is-installed { border-color: color-mix(in srgb, var(--lib-ok) 45%, var(--lib-line)); }
-.cpp-lib-card.is-busy { border-color: var(--lib-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lib-accent) 14%, transparent); }
-.cpp-lib-card.is-pop { animation: cpp-lib-pop .5s cubic-bezier(.2, .9, .3, 1.3); }
+.cpp-lib-card.is-open { background: var(--lib-card-hi); border-color: rgba(255, 255, 255, 0.16); }
+.cpp-lib-card.is-installed { border-color: rgba(137, 209, 133, 0.34); }
+.cpp-lib-card.is-busy { border-color: rgba(117, 190, 255, 0.5); }
+.cpp-lib-card.is-pop { border-color: #89d185; }
 .cat-data { --h: 205; } .cat-net { --h: 160; } .cat-json { --h: 40; } .cat-text { --h: 280; }
 .cat-math { --h: 330; } .cat-zip { --h: 20; } .cat-test { --h: 120; } .cat-term { --h: 185; }
 .cat-gfx { --h: 255; } .cat-misc { --h: 225; }
@@ -263,53 +312,67 @@
 .cpp-lib-card-main {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
-  min-height: 68px;
+  gap: 10px;
+  padding: 8px 10px;
+  min-height: 52px;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform .1s;
 }
-.cpp-lib-card-main:active { transform: scale(.992); }
-.cpp-lib-card-main:focus-visible { outline: 2px solid var(--lib-accent); outline-offset: -2px; }
+.cpp-lib-card-main:hover { background: rgba(255, 255, 255, 0.025); }
+.cpp-lib-card-main:focus-visible { outline: 1.5px solid var(--lib-accent); outline-offset: -2px; }
 .cpp-lib-avatar {
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
   letter-spacing: .02em;
-  background: hsl(var(--h) 60% 50% / .18);
-  color: color-mix(in srgb, hsl(var(--h) 75% 55%) 78%, var(--primary-text-color, #fff));
+  background: hsl(var(--h) 55% 48% / .16);
+  border: 1px solid hsl(var(--h) 55% 55% / .25);
+  color: color-mix(in srgb, hsl(var(--h) 75% 60%) 80%, var(--primary-text-color, #fff));
 }
-.is-installed > .cpp-lib-card-main > .cpp-lib-avatar { background: color-mix(in srgb, var(--lib-ok) 20%, transparent); color: var(--lib-ok); }
+.is-installed > .cpp-lib-card-main > .cpp-lib-avatar {
+  background: rgba(137, 209, 133, 0.14);
+  border-color: rgba(137, 209, 133, 0.34);
+  color: #89d185;
+}
 .cpp-lib-info { flex: 1; min-width: 0; }
-.cpp-lib-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
-.cpp-lib-desc { color: var(--lib-muted); font-size: 13px; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cpp-lib-name { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-weight: 600; font-size: 13px; }
+.cpp-lib-desc {
+  color: var(--lib-muted);
+  font-size: 11.5px;
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .cpp-lib-badge {
-  padding: 1px 7px;
-  border-radius: 8px;
-  font-size: 11px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
   font-weight: 600;
   color: var(--lib-muted);
-  background: color-mix(in srgb, var(--primary-text-color, #fff) 10%, transparent);
+  background: rgba(255, 255, 255, 0.07);
 }
-.cpp-lib-badge.is-warn { color: var(--lib-warn); background: color-mix(in srgb, var(--lib-warn) 16%, transparent); }
-.cpp-lib-badge.is-ok { color: var(--lib-ok); background: color-mix(in srgb, var(--lib-ok) 16%, transparent); }
+.cpp-lib-badge.is-warn { color: #f5d89a; background: rgba(229, 192, 123, 0.22); }
+.cpp-lib-badge.is-ok { color: #89d185; background: rgba(137, 209, 133, 0.16); }
 .cpp-lib-action { flex: none; }
 
 /* install progress */
-.cpp-lib-progress { padding: 0 12px 12px; }
+.cpp-lib-progress { padding: 0 10px 8px; }
 .cpp-lib-progress-bar {
-  height: 4px;
+  height: 3px;
   border-radius: 2px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--lib-accent) 18%, transparent);
+  background: rgba(117, 190, 255, 0.18);
   position: relative;
 }
 .cpp-lib-progress-bar::after {
@@ -326,8 +389,8 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 6px;
-  font-size: 12px;
+  margin-top: 5px;
+  font-size: 11px;
   color: var(--lib-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -337,24 +400,27 @@
 .cpp-lib-error {
   display: flex;
   gap: 8px;
-  margin: 0 12px 12px;
-  padding: 10px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--lib-danger) 11%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lib-danger) 45%, transparent);
+  margin: 0 10px 8px;
+  padding: 8px;
+  border-radius: 4px;
+  background: rgba(244, 135, 113, 0.1);
+  border: 1px solid rgba(244, 135, 113, 0.38);
 }
 .cpp-lib-error > .cpp-lib-ico { color: var(--lib-danger); margin-top: 1px; }
 .cpp-lib-error-body { min-width: 0; flex: 1; }
-.cpp-lib-error-msg { font-size: 13px; }
-.cpp-lib-error-actions { display: flex; gap: 12px; margin-top: 4px; }
+.cpp-lib-error-msg { font-size: 12px; }
+.cpp-lib-error-actions { display: flex; gap: 8px; margin-top: 4px; }
 .cpp-lib-log {
-  margin: 8px 0 0;
-  padding: 8px;
+  margin: 6px 0 0;
+  padding: 7px;
   max-height: 150px;
   overflow: auto;
-  border-radius: 8px;
-  background: color-mix(in srgb, #000 28%, transparent);
-  font-size: 11.5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #cfd6e0;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -363,85 +429,104 @@
 .cpp-lib-details {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows .26s ease;
+  transition: grid-template-rows .2s ease;
 }
 .cpp-lib-card.is-open .cpp-lib-details { grid-template-rows: 1fr; }
-.cpp-lib-details-inner { overflow: hidden; min-height: 0; padding: 0 12px; }
-.cpp-lib-card.is-open .cpp-lib-details-inner { padding-bottom: 14px; }
+.cpp-lib-details-inner { overflow: hidden; min-height: 0; padding: 0 10px; }
+.cpp-lib-card.is-open .cpp-lib-details-inner { padding-bottom: 10px; }
 .cpp-lib-code {
   position: relative;
-  padding: 10px 76px 10px 12px;
-  border-radius: 10px;
-  background: color-mix(in srgb, #000 24%, var(--secondary-color, #1e1e1e));
-  border: 1px solid var(--lib-line);
+  padding: 7px 66px 7px 9px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
 }
 .cpp-lib-code code {
   display: block;
   white-space: pre;
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: 11.5px;
+  color: #9cdcfe;
 }
-.cpp-lib-code-actions { position: absolute; top: 2px; right: 2px; display: flex; }
-.cpp-lib-meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0 0; font-size: 13px; }
+.cpp-lib-code-actions { position: absolute; top: 3px; right: 3px; display: flex; gap: 3px; }
+.cpp-lib-meta { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 8px 0 0; font-size: 11.5px; }
 .cpp-lib-meta dt { color: var(--lib-muted); }
-.cpp-lib-meta dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; word-break: break-word; }
-.cpp-lib-hint { margin: 10px 0 0; color: var(--lib-muted); font-size: 12.5px; }
+.cpp-lib-meta dd {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--primary-text-color, #e6edf3);
+  word-break: break-word;
+}
+.cpp-lib-hint { margin: 7px 0 0; color: var(--lib-muted); font-size: 11.5px; }
 .cpp-lib-hint.is-warn { color: var(--lib-warn); }
 
 /* skeleton */
 .cpp-lib-card.is-skeleton { pointer-events: none; }
 .is-skeleton .cpp-lib-avatar, .cpp-lib-sk-line {
-  background: linear-gradient(90deg, var(--lib-card-hi) 25%, color-mix(in srgb, var(--primary-text-color, #fff) 16%, var(--secondary-color, #1e1e1e)) 50%, var(--lib-card-hi) 75%);
+  background: linear-gradient(90deg, var(--lib-card) 25%, rgba(255, 255, 255, 0.08) 50%, var(--lib-card) 75%);
   background-size: 200% 100%;
   animation: cpp-lib-shimmer 1.3s infinite linear;
 }
-.cpp-lib-sk-line { height: 12px; border-radius: 6px; margin: 7px 0; }
+.cpp-lib-sk-line { height: 10px; border-radius: 3px; margin: 5px 0; }
 .cpp-lib-sk-line.w60 { width: 60%; } .cpp-lib-sk-line.w90 { width: 90%; }
 @keyframes cpp-lib-shimmer { to { background-position: -200% 0; } }
 
-/* empty + alpine search */
-.cpp-lib-empty { padding: 36px 16px; text-align: center; }
-.cpp-lib-empty-title { font-weight: 600; margin-bottom: 4px; }
-.cpp-lib-empty-sub { color: var(--lib-muted); font-size: 13px; }
-.cpp-lib-section { margin: 22px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--lib-muted); }
+/* empty + section headers + alpine search */
+.cpp-lib-empty { padding: 28px 14px; text-align: center; }
+.cpp-lib-empty-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.cpp-lib-empty-sub { color: var(--lib-muted); font-size: 12px; }
+.cpp-lib-section {
+  margin: 14px 0 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--lib-muted);
+}
 .cpp-lib-searchall {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  min-height: 52px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 10px;
   text-align: left;
-  border-radius: 12px;
-  border: 1px dashed color-mix(in srgb, var(--lib-accent) 60%, transparent);
-  background: color-mix(in srgb, var(--lib-accent) 8%, transparent);
+  border-radius: 5px;
+  border: 1px dashed rgba(117, 190, 255, 0.45);
+  background: rgba(117, 190, 255, 0.06);
+  font-size: 12px;
   cursor: pointer;
 }
-.cpp-lib-searchall:active { transform: scale(.99); }
+.cpp-lib-searchall:hover { background: rgba(117, 190, 255, 0.11); }
 .cpp-lib-searchall .cpp-lib-ico { color: var(--lib-accent); }
-.cpp-lib-searchall code { font-size: 12px; }
-.cpp-lib-searching { display: flex; align-items: center; gap: 10px; padding: 14px 4px; color: var(--lib-muted); }
-.cpp-lib-rows { display: flex; flex-direction: column; gap: 6px; }
+.cpp-lib-searchall code { font-size: 11.5px; }
+.cpp-lib-searching { display: flex; align-items: center; gap: 8px; padding: 10px 4px; color: var(--lib-muted); font-size: 12px; }
+.cpp-lib-rows { display: flex; flex-direction: column; gap: 5px; }
 .cpp-lib-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 8px 8px 8px 12px;
-  border-radius: 12px;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 5px;
   background: var(--lib-card);
-  border: 1px solid var(--lib-line);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
-.cpp-lib-row.is-installed { border-color: color-mix(in srgb, var(--lib-ok) 45%, var(--lib-line)); }
-.cpp-lib-row-main { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.cpp-lib-row-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
-.cpp-lib-row-err { width: 100%; color: var(--lib-danger); font-size: 12px; }
-.cpp-lib-foot { margin-top: 24px; text-align: center; color: var(--lib-muted); font-size: 12px; }
+.cpp-lib-row.is-installed { border-color: rgba(137, 209, 133, 0.34); }
+.cpp-lib-row-main { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cpp-lib-row-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }
+.cpp-lib-row-err { width: 100%; color: var(--lib-danger); font-size: 11.5px; }
+.cpp-lib-foot { margin-top: 18px; text-align: center; color: var(--lib-muted); font-size: 11px; }
 
-@keyframes cpp-lib-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes cpp-lib-pop { 0% { transform: scale(.97); } 45% { transform: scale(1.025); box-shadow: 0 0 0 6px color-mix(in srgb, var(--lib-ok) 28%, transparent); } 100% { transform: scale(1); } }
+@keyframes cpp-lib-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .cpp-lib *, .cpp-lib *::before, .cpp-lib *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+

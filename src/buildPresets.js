@@ -91,16 +91,18 @@ export function getCachedLocalLibFlags() {
 
 export async function refreshLocalLibsCache() {
   try {
-    const resp = await fetch('/api/libraries/local');
-    if (!resp.ok) return cachedLocalLibs;
-    const data = await resp.json();
-    if (data && data.ok) {
-      cachedLocalLibs = {
-        localLibsDir: data.localLibsDir || '/tmp/acode_cpp_ws/libs',
-        installed: Array.isArray(data.installed) ? data.installed : [],
-        includeDirs: Array.isArray(data.includeDirs) ? data.includeDirs : [],
-        cflags: data.cflags || '',
-      };
+    if (window.__ACODE_WEB_HOST__) {
+      const resp = await fetch('/api/libraries/local');
+      if (!resp.ok) return cachedLocalLibs;
+      const data = await resp.json();
+      if (data && data.ok) {
+        cachedLocalLibs = {
+          localLibsDir: data.localLibsDir || '/tmp/acode_cpp_ws/libs',
+          installed: Array.isArray(data.installed) ? data.installed : [],
+          includeDirs: Array.isArray(data.includeDirs) ? data.includeDirs : [],
+          cflags: data.cflags || '',
+        };
+      }
     }
   } catch (_) {}
   return cachedLocalLibs;
@@ -115,12 +117,21 @@ export async function getCompilerInfo(force = false) {
   if (compilerProbePromise && !force) return compilerProbePromise;
   compilerProbePromise = (async () => {
     try {
-      const resp = await fetch('/api/compiler/info');
-      if (resp.ok) {
-        const data = await resp.json();
-        cachedCompilerInfo = data;
+      if (window.__ACODE_WEB_HOST__) {
+        const resp = await fetch('/api/compiler/info');
+        if (resp.ok) {
+          cachedCompilerInfo = await resp.json();
+        }
+      } else {
+        const { probeExecutorCompilerInfo } = await import('./executorDebugger.js');
+        cachedCompilerInfo = await probeExecutorCompilerInfo();
       }
-    } catch (_) {}
+    } catch (_) {
+      try {
+        const { probeExecutorCompilerInfo } = await import('./executorDebugger.js');
+        cachedCompilerInfo = await probeExecutorCompilerInfo();
+      } catch (_) {}
+    }
     compilerProbePromise = null;
     return cachedCompilerInfo;
   })();

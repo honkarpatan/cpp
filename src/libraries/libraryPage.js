@@ -37,7 +37,7 @@ const ICONS = {
   warn: '<path fill="currentColor" d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"/>',
 };
 
-function icon(name, size = 18) {
+function icon(name, size = 15) {
   const span = h('span', { class: 'cpp-lib-ico', 'aria-hidden': 'true' });
   span.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}">${ICONS[name]}</svg>`;
   return span;
@@ -376,7 +376,7 @@ export function createLibraryPage(deps) {
             disabled: ui.syncingRemote,
             onclick: () => handleRefreshSources(true),
           },
-          icon('refresh'),
+          icon('refresh', 15),
         ),
       ),
     );
@@ -400,7 +400,7 @@ export function createLibraryPage(deps) {
     }
     if (installed) {
       return h('button', { type: 'button', class: 'cpp-lib-btn is-tonal', onclick: (e) => { e.stopPropagation(); doInsert(lib); }, 'aria-label': `Insert include for ${lib.name}` },
-        icon('plus', 16), 'Include');
+        icon('plus', 14), 'Include');
     }
     return h('button', { type: 'button', class: 'cpp-lib-btn is-primary', onclick: (e) => { e.stopPropagation(); doInstall(lib); }, 'aria-label': `Install ${lib.name}` }, 'Install');
   }
@@ -430,7 +430,7 @@ export function createLibraryPage(deps) {
       'div',
       { class: 'cpp-lib-card-main', role: 'button', tabindex: '0', 'aria-expanded': String(open), onclick: toggle,
         onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } } },
-      h('div', { class: 'cpp-lib-avatar' }, installed ? icon('check', 20) : initials(lib.name)),
+      h('div', { class: 'cpp-lib-avatar' }, installed ? icon('check', 16) : initials(lib.name)),
       h(
         'div',
         { class: 'cpp-lib-info' },
@@ -480,8 +480,8 @@ export function createLibraryPage(deps) {
           h('div', { class: 'cpp-lib-code' },
             h('code', { text: lines.join('\n') }),
             h('div', { class: 'cpp-lib-code-actions' },
-              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Copy', 'aria-label': 'Copy include', onclick: () => doCopy(lib) }, icon('copy', 16)),
-              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Insert into current file', 'aria-label': 'Insert include into current file', onclick: () => doInsert(lib) }, icon('plus', 16)),
+              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Copy', 'aria-label': 'Copy include', onclick: () => doCopy(lib) }, icon('copy', 14)),
+              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Insert into current file', 'aria-label': 'Insert include into current file', onclick: () => doInsert(lib) }, icon('plus', 14)),
             )),
           h('dl', { class: 'cpp-lib-meta' },
             h('dt', { text: 'Header path' }), h('dd', { text: `${hdrDir} (auto -I when installed)` }),
@@ -492,7 +492,7 @@ export function createLibraryPage(deps) {
           lib.display ? h('p', { class: 'cpp-lib-hint is-warn', text: 'Compiles and links, but windows cannot open inside the Acode terminal.' }) : null,
           h('p', { class: 'cpp-lib-hint', text: 'Once installed, any file that includes this header is built with the right flags automatically (Run and Lint).' }),
           installed && !busy
-            ? h('button', { type: 'button', class: 'cpp-lib-btn is-danger', onclick: () => doRemove(lib) }, icon('trash', 16), 'Remove')
+            ? h('button', { type: 'button', class: 'cpp-lib-btn is-danger', onclick: () => doRemove(lib) }, icon('trash', 14), 'Remove')
             : null,
         )),
     );
@@ -529,7 +529,7 @@ export function createLibraryPage(deps) {
               e.stopPropagation();
               doInsert({ include: installedEntry.includeHint || port.includeHint });
             },
-          }, icon('plus', 16), 'Include')
+          }, icon('plus', 14), 'Include')
         : h('button', {
             type: 'button',
             class: 'cpp-lib-btn is-primary',
@@ -542,7 +542,7 @@ export function createLibraryPage(deps) {
     const head = h(
       'div',
       { class: 'cpp-lib-card-main', role: 'button', tabindex: '0', 'aria-expanded': String(open), onclick: toggle },
-      h('div', { class: 'cpp-lib-avatar' }, installed ? icon('check', 20) : initials(port.title || port.name)),
+      h('div', { class: 'cpp-lib-avatar' }, installed ? icon('check', 16) : initials(port.title || port.name)),
       h('div', { class: 'cpp-lib-info' },
         h('div', { class: 'cpp-lib-name' },
           h('span', { text: port.title || port.name }),
@@ -579,8 +579,8 @@ export function createLibraryPage(deps) {
           h('div', { class: 'cpp-lib-code' },
             h('code', { text: incLine }),
             h('div', { class: 'cpp-lib-code-actions' },
-              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Copy include', onclick: () => doCopy({ include: incLine }) }, icon('copy', 16)),
-              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Insert into active file', onclick: () => doInsert({ include: incLine }) }, icon('plus', 16)),
+              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Copy include', onclick: () => doCopy({ include: incLine }) }, icon('copy', 14)),
+              h('button', { type: 'button', class: 'cpp-lib-iconbtn', title: 'Insert into active file', onclick: () => doInsert({ include: incLine }) }, icon('plus', 14)),
             )),
           h('dl', { class: 'cpp-lib-meta' },
             h('dt', { text: 'Where to include' }), h('dd', { text: `${incLine} → ${incDir}${sysPath}` }),
@@ -588,7 +588,7 @@ export function createLibraryPage(deps) {
             h('dt', { text: 'vcpkg source' }), h('dd', { text: `${port.vcpkgUrl} · github.com/microsoft/vcpkg` }),
           ),
           installed && !busy
-            ? h('button', { type: 'button', class: 'cpp-lib-btn is-danger', onclick: () => doRemoveVcpkg(port) }, icon('trash', 16), 'Remove Local')
+            ? h('button', { type: 'button', class: 'cpp-lib-btn is-danger', onclick: () => doRemoveVcpkg(port) }, icon('trash', 14), 'Remove Local')
             : null,
         )),
     );
