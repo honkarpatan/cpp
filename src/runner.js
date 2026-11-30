@@ -83,7 +83,7 @@ function createRunScript(project, displayPath, {
 
   script += 'START_TIME=$(date +%s.%N 2>/dev/null || date +%s)\n';
   if (showCompile) {
-    script += `echo -e "\\n\\033[1;34m[compile]\\033[0m ${compiler} -std=${std} ${extraFlags}"\n`;
+    script += `echo -e "\\n\\033[1;34m[compile]\\033[0m ${compiler} ${isCpp ? "-x c++" : "-x c"} -std=${std} ${extraFlags}"\n`;
   }
   if (showFile) {
     script += `echo -e "\\033[1;36m[file]\\033[0m ${displayPath.replace(/'/g, '')}"\n`;
@@ -117,9 +117,9 @@ function createRunScript(project, displayPath, {
   }
 
   if (showCmd) {
-    script += `echo "[cmd] ${compiler} -std=${std} ${extraFlags} -I. ${shellEscape(mainFileName)} $EXTRA $LIB_CFLAGS -o ${shellEscape(outputExe)} $LIB_LDFLAGS -lm"\n`;
+    script += `echo "[cmd] ${compiler} ${isCpp ? "-x c++" : "-x c"} -std=${std} ${extraFlags} -I. ${shellEscape(mainFileName)} $EXTRA $LIB_CFLAGS -o ${shellEscape(outputExe)} $LIB_LDFLAGS -lm"\n`;
   }
-  script += `${compiler} -std=${std} ${extraFlags} -I. '${shellEscape(mainFileName)}' $EXTRA $LIB_CFLAGS -o '${shellEscape(outputExe)}' $LIB_LDFLAGS -lm\n`;
+  script += `${compiler} ${isCpp ? "-x c++" : "-x c"} -std=${std} ${extraFlags} -I. '${shellEscape(mainFileName)}' $EXTRA $LIB_CFLAGS -o '${shellEscape(outputExe)}' $LIB_LDFLAGS -lm\n`;
   script += 'COMPILE_CODE=$?\n';
   script += 'if [ "$COMPILE_CODE" -ne 0 ]; then\n';
   script += '  echo -e "\\n\\033[1;31m[compile failed]\\033[0m exit=$COMPILE_CODE"\n';

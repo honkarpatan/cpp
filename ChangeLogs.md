@@ -1,5 +1,10 @@
 ## C/C++ Tools 
 
+### 2.2.0 
+   #### Fix : .h content detect , Header lint via wrapper TU
+   #### Vcpkg
+   #### Other Fixes , Improved 
+   #### Next Release : Debugger
 ### 2.1.4
    #### Missing return is an error (C++)
    - Fixed : Lint never reported "control reaches end of non-void function" (GCC skips it under -fsyntax-only); now compiled with -S and -Werror=return-type

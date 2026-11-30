@@ -68,8 +68,23 @@ async function lintInOneShot(projectDir, fileContents, mainFileName, isCpp) {
     ? '-S -o /dev/null -fkeep-inline-functions -Werror=return-type'
     : '-fsyntax-only';
 
+  // Headers must not be compiled as a bare .h (gcc treats .h as C and
+  // rejects <iostream> even when the path exists). Lint via a tiny TU that
+  // #includes the header, with an explicit -x language and -I. so the first
+  // line can be an #include before the include guard.
+  const isHeader = /\.(h|hpp|hh|hxx)$/i.test(mainFileName);
+  let compileTarget = mainFileName;
+  let langFlag = isCpp ? '-x c++' : '-x c';
+  if (isHeader) {
+    const wrapper = isCpp ? '__acode_lint_tu.cpp' : '__acode_lint_tu.c';
+    const inc = '#include "' + mainFileName.replace(/"/g, '') + '"\n';
+    const b64w = toBase64(inc);
+    parts.push(`echo '${b64w}' | base64 -d > '${shellEscape(wrapper)}'`);
+    compileTarget = wrapper;
+  }
+
   parts.push(
-    `${compiler} ${stdFlag} ${modeFlags} ${safeLintFlags} ${hasLibFlags ? '$LIB_CFLAGS ' : ''}'${shellEscape(mainFileName)}' 2>&1 || true`
+    `${compiler} ${langFlag} -I. ${stdFlag} ${modeFlags} ${safeLintFlags} ${hasLibFlags ? '$LIB_CFLAGS ' : ''}'${shellEscape(compileTarget)}' 2>&1 || true`
   );
 
   const snippet = parts.join(' && ');

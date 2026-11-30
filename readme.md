@@ -4,7 +4,7 @@
     font-weight: bold;
   ">C/C++</span><sup style="font-size:0.6rem;font-weight:300;color:#131305;padding:0 0 0 5px;">All in One</sup></h1>
   <div style="margin-left:auto;display:flex;flex-direction:column;gap:5px;">
-    <small style="font-size:0.6em;color:#0f4128;">v2.1.4</small>
+    <small style="font-size:0.6em;color:#0f4128;">v2.2.0</small>
     <small style="font-size:0.6em;color:#403710;">Stable</small>
   </div>
 </div>
@@ -14,7 +14,7 @@ An extension for **Acode Editor**, bringing full **C/C++** development capabilit
 ---
 
 <p align="center"> 
-  <img src="https://img.shields.io/badge/Version-2.1.4-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Version-2.2.0-blue?style=for-the-badge">
   
   <img src="https://img.shields.io/badge/premium✨-yellow?style=for-the-badge">
   
@@ -79,12 +79,12 @@ An extension for **Acode Editor**, bringing full **C/C++** development capabilit
 
 ## Overview
 
-<div style="border: 1px solid #444; border-radius: 6px; background: rgba(200,200,255,0.05); padding: 12px; margin-bottom: 8px;">
+<div style="width :21px;border: 1px solid #444; border-radius: 6px; background: rgba(200,200,255,0.05); padding: 12px; margin-bottom: 8px;">
 <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/C_Programming_Language.svg" height="22" style="vertical-align: middle;">  
 <b>Language Support:</b> C / C++ (.c, .cpp, .cc, .cxx, .h, .hpp)
 </div>
 
-<div style="border: 1px solid #555; border-radius: 6px; background: rgba(255,255,200,0.05); padding: 12px;">
+<div style=" width:21px;border: 1px solid #555; border-radius: 6px; background: rgba(255,255,200,0.05); padding: 12px;">
 <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/C_Programming_Language.svg" height="20" style="vertical-align: middle;">  
 <b>Platform:</b> Acode Alpine inbuilt terminal environment
 </div>

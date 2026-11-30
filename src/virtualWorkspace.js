@@ -137,11 +137,22 @@ export async function prepareProject(file, sessionValue, isLiveLint = false) {
         fileContents[fileName] = sessionValue;
     }
 
+    const looksCpp = /\.(cpp|cxx|cc|c\+\+|hpp|hh|hxx)$/i.test(fileName);
+    // .h is ambiguous. Prefer C++ when the buffer has C++ constructs so
+    // #include <iostream> (even as the first line, before guards) is valid.
+    let isCpp = looksCpp;
+    if (!isCpp && /\.h$/i.test(fileName)) {
+        const src = fileContents[fileName] || '';
+        isCpp = /#\s*include\s*[<"](iostream|string|vector|map|set|memory|algorithm|utility|fstream|sstream|stdexcept|thread|mutex|chrono|optional|filesystem|array|deque|list|queue|stack|bitset|regex|iomanip|limits|type_traits|functional|iterator|numeric|random|tuple|variant|any|span|ranges|concepts|format|source_location|compare|bit|numbers|charconv|cinttypes|cstdint|cctype|cwchar|cwctype|cuchar)\b/.test(src)
+            || /\b(class|namespace|template|constexpr|noexcept|nullptr|std\s*::|using\s+namespace)\b/.test(src)
+            || /#\s*include\s*[<"]c[a-z]+>/.test(src); // <cstdio>, <cmath>, …
+    }
+
     return {
         projectHash,
         mainFileName: fileName,
-        // Headers default to C++ flags only when extension is C++-like; .c → gcc
-        isCpp: /\.(cpp|cxx|cc|c\+\+|hpp)$/i.test(fileName),
+        isCpp,
+        isHeader: /\.(h|hpp|hh|hxx)$/i.test(fileName),
         isCM6,
         fromTermux,
         realDirPath,
