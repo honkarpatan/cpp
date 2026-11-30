@@ -2,7 +2,7 @@
   "id": "plugin.acode.corcpptools",
   "name": "C/C++",
   "main": "dist/main.js",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "readme": "readme.md",
   "icon": "icon.png",
   "license": "Proprietary",
